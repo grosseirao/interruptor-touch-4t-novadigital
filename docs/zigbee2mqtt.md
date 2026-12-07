@@ -14,12 +14,20 @@ Em 07/12/2026, os dois scripts carregados no Zigbee2MQTT (`zigbee2mqtt/bridge/co
 
 ## Situação em 07/12/2026
 
-| IEEE | Modelo no Z2M | Firmware | OTA |
-|---|---|---|---|
-| `0xa4c138ebebba930f` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5 | Sem atualização (versão `0xFFFFFFFF`) |
-| `0xa4c138fd379d2aed` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5 | Sem atualização |
-| `0xa4c138d063b6c197` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5 | Sem atualização |
-| `0xa4c1382a73b8da72` | `TS0004` | Tuya de fábrica | Oferece o `-from_tuya.zigbee`, não instalado |
+Os quatro interruptores rodam o romasku 1.1.3‑c02f5ff5:
+
+| IEEE | Modelo no Z2M | Firmware |
+|---|---|---|
+| `0xa4c138ebebba930f` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5 |
+| `0xa4c138fd379d2aed` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5 |
+| `0xa4c138d063b6c197` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5 |
+| `0xa4c1382a73b8da72` | `TS0004-NDT` | romasku 1.1.3‑c02f5ff5, convertido em 07/12 pelo índice OTA |
+
+No pedido de OTA (`queryNextImageRequest`), os quatro se identificam com fabricante `4417`, tipo de imagem `47119` e versão `285421568` (`0x11030100`). É a mesma versão da entrada `tlc_switch-1.1.3-c02f5ff5.zigbee` do índice, então o Z2M responde "sem imagem". Uma build nova precisa de versão maior no cabeçalho, ou do **Downgrade** na tela de OTA.
+
+### Conversão do `0xa4c1382a73b8da72`
+
+A primeira tentativa de OTA, com o `-from_tuya.zigbee`, instalou o firmware. O interruptor não saiu da rede e manteve o endereço, então o Z2M não refez a entrevista e continuou mostrando o modelo `TS0004` da Tuya com o build `1.1.3`. As tentativas seguintes de **Update** deram "No image currently available", porque o aparelho já se identificava como romasku. Bastou mandar `device/interview` e depois `device/configure` com `{"id": "0xa4c1382a73b8da72"}`.
 
 ## Conversores externos
 
@@ -36,9 +44,14 @@ Libera o OTA no interruptor que ainda roda o firmware da Tuya. É a definição 
 
 - Aplicar: `converter/save` com `{"name": "tuya_ts0004_lwthnp7j_ota.js", "code": <conteúdo do arquivo>}`. Não precisa reiniciar.
 - Desfazer: `converter/remove` com `{"name": "tuya_ts0004_lwthnp7j_ota.js"}`.
-- Verificar: `device/ota_update/check` com `{"id": "0xa4c1382a73b8da72"}` deve responder `update_available: true` com o `-from_tuya.zigbee`.
+- Verificar: com um interruptor ainda de fábrica, `device/ota_update/check` deve responder `update_available: true` com o `-from_tuya.zigbee`.
+- Desde 07/12/2026 os quatro interruptores estão convertidos, e este conversor não é mais necessário. Ele continua carregado e é inofensivo; pode ser removido.
 
 Os arquivos ficam em [firmware/custom-romasku](../firmware/custom-romasku/). Para enviar um arquivo pela API, gere o JSON com o código numa string e publique com `mosquitto_pub -f`.
+
+## Log de depuração (07/12/2026, desfeito)
+
+Para ver o `queryNextImageRequest` do interruptor, as opções `advanced.log_level: debug` e `advanced.log_debug_to_mqtt_frontend: true` foram ligadas pela API `options`. A segunda pede reinício. As duas voltaram a `info` e `false` no mesmo dia, com reinício. Para repetir, as mensagens de depuração aparecem em `zigbee2mqtt/bridge/logging`.
 
 ## Índice OTA (07/12/2026)
 
@@ -55,4 +68,5 @@ ota:
 
 - A conversão de fábrica para o romasku **não tem volta por OTA**. Voltar ao firmware da Tuya só é possível pelo fio SWS, com o `backup/ztu-firmware-original-1MB.bin`.
 - Depois da conversão, o aparelho reaparece como `TS0004-NDT`. Faça **Interview** e **Reconfigure**.
-- Os interruptores convertidos mostram a versão `0xFFFFFFFF`. Para instalar uma build nova, marque **Downgrade** na tela de OTA.
+- Depois da conversão por OTA, o aparelho pode continuar na rede sem novo pareamento. Nesse caso, faça **Interview** e **Reconfigure** para o Z2M reconhecer o firmware novo.
+- Para instalar uma build nova com a mesma versão (`285421568`), marque **Downgrade** na tela de OTA ou gere a build com versão maior.
