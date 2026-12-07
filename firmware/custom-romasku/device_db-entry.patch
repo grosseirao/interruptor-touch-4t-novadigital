@@ -1,0 +1,38 @@
+diff --git a/device_db.yaml b/device_db.yaml
+index fac2eb93..ce08a3c6 100644
+--- a/device_db.yaml
++++ b/device_db.yaml
+@@ -5761,6 +5761,33 @@ SWITCH_MOES_SCENE_TS0726_3GANG_3SCENE:
+   info: Only 4 buttons supported
+   threads: https://github.com/romasku/tuya-zigbee-switch/issues/332
+   store: null
++SWITCH_NOVADIGITAL_TOUCH_TS0004:
++  human_name: Nova Digital 4-gang touch switch (US-01Z-04B)
++  category: switch
++  power: mains
++  neutral: required
++  output: relay
++  device_type: router
++  stock_model_name: TS0004
++  stock_manufacturer_name: _TZ3000_lwthnp7j
++  stock_converter_manufacturer: Tuya
++  stock_converter_model: TS0004
++  override_z2m_device: null
++  tuya_module: ZTU
++  mcu_family: Telink
++  mcu: TLSR8258
++  config_str: lwthnp7j;TS0004-NDT;LA0i;SB6u;RB5;ID3i;SC1u;RB4;ID7i;SC4u;RD2;IC0i;SA1u;RC3;IC2i;M;
++  alt_config_str: null
++  old_manufacturer_names: null
++  old_zb_models: null
++  stock_manufacturer_id: 4417
++  stock_image_type: 54179
++  firmware_image_type: 47119
++  build: yes
++  status: in_progress
++  info: Pinout from stock firmware config and multimeter; not tested yet
++  threads: null
++  store: null
+ SWITCH_NOVADIGITAL_TS0003:
+   human_name: NovaDigital ZTS-3W
+   category: switch

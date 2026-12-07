@@ -1,0 +1,10 @@
+# Dumps da flash original: só os .sha256 entram no repositório
+/backup/*
+!/backup/*.sha256
+
+# Ferramentas de terceiros: clones locais, origem em TERCEIROS.md
+/tools/telinkdebugger/
+/tools/TlsrComProg825x/
+
+__pycache__/
+*.py[cod]

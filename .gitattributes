@@ -1,0 +1,4 @@
+# Imagens de firmware: nunca converter quebras de linha (o SHA-512 do índice OTA confere os bytes)
+*.zigbee binary
+*.bin binary
+*.jpg binary
