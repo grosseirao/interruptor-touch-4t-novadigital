@@ -4,6 +4,14 @@ Registro de tudo o que foi colocado no Zigbee2MQTT por causa do interruptor. Cad
 
 Os tópicos ficam sob `zigbee2mqtt/bridge/request/…`. A resposta chega no mesmo caminho em `…/response/…`.
 
+## Obrigatório para o firmware customizado funcionar
+
+1. **O script `switch_novadigital.js` carregado como conversor externo.** Sem ele, o Zigbee2MQTT trata o interruptor convertido como "Generated support" e manda os comandos para o endpoint 1, que passou a ser a tecla 1. Os relés não respondem ("Delivery failed"), e as opções do firmware (`switch_N_relay_mode`, modo *detached*, clique longo) não aparecem.
+2. **`advanced.enable_external_js: true`**, para o Zigbee2MQTT carregar conversores em JavaScript. Na instância da casa, ele já está ligado.
+3. Depois de carregar o script: **Interview** e **Reconfigure** em cada interruptor convertido.
+
+Em 07/12/2026, os dois scripts carregados no Zigbee2MQTT (`zigbee2mqtt/bridge/converters`) eram idênticos aos arquivos deste repositório.
+
 ## Situação em 07/12/2026
 
 | IEEE | Modelo no Z2M | Firmware | OTA |

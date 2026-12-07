@@ -37,7 +37,7 @@ A pinagem completa fica em [docs/pinagem.md](docs/pinagem.md), que tem a tabela 
 5. ~~Escolher o firmware~~: [romasku/tuya-zigbee-switch](https://github.com/romasku/tuya-zigbee-switch) 1.1.3, compilado para esta placa (`SWITCH_NOVADIGITAL_TOUCH_TS0004`). Arquivos em [firmware/custom-romasku](firmware/custom-romasku/), passo a passo em [docs/firmware-custom-ota.md](docs/firmware-custom-ota.md).
 6. Instalar por OTA no Zigbee2MQTT e testar as 4 teclas, os relés, os LEDs, o backlight e o modo *detached*.
 
-Tudo o que foi aplicado no Zigbee2MQTT da casa (conversores e índice OTA), com os comandos para desfazer, está em [docs/zigbee2mqtt.md](docs/zigbee2mqtt.md).
+**Para o firmware customizado funcionar no Zigbee2MQTT, é obrigatório carregar o script [`switch_novadigital.js`](firmware/custom-romasku/switch_novadigital.js) como conversor externo.** Sem ele, os relés não respondem. Tudo o que foi aplicado no Zigbee2MQTT da casa (conversores e índice OTA), com os comandos para desfazer, está em [docs/zigbee2mqtt.md](docs/zigbee2mqtt.md).
 
 ## Segurança
 
