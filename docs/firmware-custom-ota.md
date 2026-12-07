@@ -33,7 +33,8 @@ Este modelo (`_TZ3000_lwthnp7j`) não está na lista do projeto. Por isso foi cr
 | `tlc_switch-1.1.3-c02f5ff5.zigbee` | OTA das reinstalações seguintes (tipo `47119`) |
 | `tlc_switch-1.1.3-c02f5ff5.bin` | imagem para gravar por fio, se um dia for preciso |
 | `index-novadigital.json` | índice OTA local: só oferece o firmware para `_TZ3000_lwthnp7j` / `lwthnp7j` |
-| `tuya_with_ota.js` | conversor que libera o OTA no TS0004 de fábrica |
+| `tuya_with_ota.js` | conversor do romasku que libera o OTA em dezenas de modelos Tuya (não usado na casa) |
+| `tuya_ts0004_lwthnp7j_ota.js` | conversor enxuto que libera o OTA só no TS0004 `_TZ3000_lwthnp7j` de fábrica |
 | `switch_custom.js` | conversor gerado com o modelo `TS0004-NDT` |
 | `device_db-entry.patch` | a entrada nova, para recompilar ou mandar como PR |
 
@@ -45,6 +46,9 @@ f70affa3c6a9878fe93963de63a1667bf2a970c938fae4949ffaa04127ef80d7  tlc_switch-1.1
 ```
 
 ## Índice OTA pelo GitHub
+
+O que está aplicado no Zigbee2MQTT da casa, com os comandos para refazer e desfazer, fica em [zigbee2mqtt.md](zigbee2mqtt.md).
+
 
 O [index-novadigital-github.json](../firmware/custom-romasku/index-novadigital-github.json) traz as mesmas entradas do índice local, mas com URLs completas para as imagens neste repositório. Com ele, o Zigbee2MQTT baixa o índice e o firmware pela internet, sem copiar arquivos para a pasta de dados:
 
